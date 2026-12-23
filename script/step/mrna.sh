@@ -281,6 +281,8 @@ star_manifest_content() {
     printf 'soloCBlen\t%s\n' "$soloCBlen"
     printf 'soloUMIstart\t%s\n' "$soloUMIstart"
     printf 'soloUMIlen\t%s\n' "$soloUMIlen"
+    printf 'outFilterMultimapNmax\t200\n'
+    printf 'outSAMmultNmax\t200\n'
     local index
     for index in "${!preprocessed_r1_files[@]}"; do
         printf 'pair\t%s\n' "$index"
@@ -356,6 +358,8 @@ else
         --readFilesIn "$star_r2_csv" "$star_r1_csv" \
         --outFileNamePrefix "$star_results/" \
         --outTmpDir "$star_results/solotmp" \
+        --outFilterMultimapNmax 200 \
+        --outSAMmultNmax 200 \
         --outSAMtype BAM SortedByCoordinate \
         --outSAMattributes NH HI AS nM CB UB GX GN \
         --soloType CB_UMI_Simple \

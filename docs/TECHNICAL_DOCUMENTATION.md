@@ -102,6 +102,8 @@ Important parameters:
 --soloCBwhitelist None
 --soloCellFilter None
 --soloFeatures GeneFull
+--outFilterMultimapNmax 200
+--outSAMmultNmax 200
 ```
 
 After every input pair has been preprocessed, the worker supplies the
@@ -114,6 +116,9 @@ outputs are reused only when that manifest still matches.
 STARsolo cell calling is disabled. Downstream mRNA QC uses only the `raw`
 matrix and applies the configured UMI, gene-count, and minimum-spot filters
 before clustering.
+
+STAR accepts reads with up to 200 mapping loci and writes up to 200 alignments
+per read to BAM. Reads mapping to more than 200 loci are filtered.
 
 The default barcode and UMI positions match the preprocessing FASTQ layout:
 
